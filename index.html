@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknik Bilişim Rehberi | Sınav Portalı</title>
+    <style>
+        :root {
+            --ana-mavi: #1e3a8a;
+            --internet-renk: #f59e0b;
+            --ag-renk: #0891b2;
+            --donanim-renk: #dc2626;
+            --hakkimda-renk: #7c3aed;
+            --arka-plan: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: var(--arka-plan);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            display: flex;
+            max-width: 1300px;
+            margin: 30px auto;
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        nav {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        nav h3 { color: var(--ana-mavi); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+
+        nav ul { list-style: none; padding: 0; }
+        nav ul li a {
+            display: block;
+            padding: 12px;
+            color: #475569;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background: #eff6ff;
+            color: var(--ana-mavi);
+        }
+
+        main { flex: 4; }
+
+        .ders-kart {
+            display: none;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-left: 12px solid var(--ana-mavi);
+        }
+
+        .ders-kart.active { display: block; }
+
+        .liste-madde {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        /* Madde başındaki nokta tasarımı */
+        .liste-madde::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-size: 1.5em;
+            line-height: 1;
+        }
+
+        .internet-nokta::before { color: var(--internet-renk); }
+        .ag-nokta::before { color: var(--ag-renk); }
+        .donanim-nokta::before { color: var(--donanim-renk); }
+        .hakkimda-nokta::before { color: var(--hakkimda-renk); }
+
+        .terim-baslik { font-size: 1.3em; font-weight: bold; display: block; margin-bottom: 5px; }
+        
+        .internet-t { color: var(--internet-renk); }
+        .ag-t { color: var(--ag-renk); }
+        .donanim-t { color: var(--donanim-renk); }
+        .hakkimda-t { color: var(--hakkimda-renk); }
+
+        .aciklama { display: block; color: #475569; font-size: 1.1em; }
+
+        footer { text-align: center; padding: 40px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Teknik Bilişim Akademisi</h1>
+    <p>Batman Üniversitesi - Bilgisayar Teknolojisi Bölümü </p>
+</header>
+
+<div class="container">
+    <nav>
+        <h3>Ders Menüsü</h3>
+        <ul>
+            <li><a onclick="goster('internet')" id="btn-internet" class="active">İnternet Programcılığı-1</a></li>
+            <li><a onclick="goster('ag')" id="btn-ag">Ağ Temelleri</a></li>
+            <li><a onclick="goster('donanim')" id="btn-donanim">Bilgisayar Donanımı</a></li>
+            <li><a onclick="goster('hakkimda')" id="btn-hakkimda">Hakkımda</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="internet" class="ders-kart active" style="border-color: var(--internet-renk);">
+            <h2 class="internet-t">İnternet Programcılığı-1</h2>
+            
+            <div class="liste-madde internet-nokta">
+                <span class="terim-baslik internet-t">HTML Yapısı</span>
+                <span class="aciklama">Web sayfalarının temel iskeletini oluşturan, etiketlerden oluşan işaretleme dilidir.</span>
+            </div>
+
+            <div class="liste-madde internet-nokta">
+                <span class="terim-baslik internet-t">CSS Tasarımı</span>
+                <span class="aciklama">Sayfadaki renk, yazı tipi ve yerleşim gibi görsel özelliklerin düzenlendiği stil dosyalarıdır.</span>
+            </div>
+
+            <div class="liste-madde internet-nokta">
+                <span class="terim-baslik internet-t">Form Elemanları</span>
+                <span class="aciklama">Kullanıcıdan veri almayı sağlayan input, button ve select gibi etiketler grubudur.</span>
+            </div>
+            
+        </section>
+
+        <section id="ag" class="ders-kart" style="border-color: var(--ag-renk);">
+            <h2 class="ag-t">Ağ Temelleri</h2>
+
+            <div class="liste-madde ag-nokta">
+                <span class="terim-baslik ag-t">OSI Katmanları</span>
+                <span class="aciklama">İletişimi 7 katmanda inceleyen standart modeldir: Fiziksel, Veri İletim, Ağ, Taşıma, Oturum, Sunum, Uygulama.</span>
+            </div>
+            
+
+            <div class="liste-madde ag-nokta">
+                <span class="terim-baslik ag-t">TCP/IP Modeli</span>
+                <span class="aciklama">İnternetin temel protokol kümesidir. Uygulama, Taşıma, İnternet ve Ağ Erişimi katmanlarından oluşur.</span>
+            </div>
+
+            <div class="liste-madde ag-nokta">
+                <span class="terim-baslik ag-t">IP Adresleme</span>
+                <span class="aciklama">Ağdaki cihazların tanımlanmasını sağlayan 32 bitlik (IPv4) adresleme sistemidir.</span>
+            </div>
+        </section>
+
+        <section id="donanim" class="ders-kart" style="border-color: var(--donanim-renk);">
+            <h2 class="donanim-t">Bilgisayar Donanımı</h2>
+
+            <div class="liste-madde donanim-nokta">
+                <span class="terim-baslik donanim-t">İşlemci (CPU)</span>
+                <span class="aciklama">Tüm mantıksal ve aritmetik işlemleri yöneten bilgisayarın ana beynidir.</span>
+            </div>
+            
+
+            <div class="liste-madde donanim-nokta">
+                <span class="terim-baslik donanim-t">Anakart (Motherboard)</span>
+                <span class="aciklama">Donanım parçalarının birbiriyle iletişim kurmasını sağlayan ana devredir.</span>
+            </div>
+
+            <div class="liste-madde donanim-nokta">
+                <span class="terim-baslik donanim-t">RAM ve SSD</span>
+                <span class="aciklama">RAM verileri geçici tutarken, SSD kalıcı ve hızlı depolama sağlar.</span>
+            </div>
+        </section>
+
+        <section id="hakkimda" class="ders-kart" style="border-color: var(--hakkimda-renk);">
+            <h2 class="hakkimda-t">Hakkımda</h2>
+            <div class="liste-madde hakkimda-nokta">
+                <span class="terim-baslik hakkimda-t">Öğrenci Bilgileri</span>
+                <span class="aciklama">
+                    Ad Soyad: Zehra İŞIK<br>
+                    Üniversite: Batman Üniversitesi <br>
+                    Bölüm: Bilgisayar Teknolojisi
+                </span>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer>
+    Teknik Bilişim Rehberi © 2026
+</footer>
+
+<script>
+    function goster(id) {
+        var kartlar = document.getElementsByClassName('ders-kart');
+        for (var i = 0; i < kartlar.length; i++) {
+            kartlar[i].style.display = 'none';
+        }
+        var butonlar = document.querySelectorAll('nav ul li a');
+        for (var j = 0; j < butonlar.length; j++) {
+            butonlar[j].classList.remove('active');
+        }
+        document.getElementById(id).style.display = 'block';
+        document.getElementById('btn-' + id).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
